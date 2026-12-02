@@ -1,15 +1,11 @@
-# Tiny Checkers Engine (4 KB)
+# Tiny Checkers 4K v2
 
-[![Competition](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
-[![Rank](https://make.fun/badge/tiny-checkers-01-run-20261201/Mitselwixel/checkers-engine-4k/rank.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
-[![Reward](https://make.fun/badge/tiny-checkers-01-run-20261201/Mitselwixel/checkers-engine-4k/reward.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
+[![Competition](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/c/tiny-checkers-01-run-20261201) [![Rank](https://make.fun/badge/tiny-checkers-01-run-20261201/Mitselwixel/checkers-engine-4k/rank.svg)](https://make.fun/c/tiny-checkers-01-run-20261201) [![Reward](https://make.fun/badge/tiny-checkers-01-run-20261201/Mitselwixel/checkers-engine-4k/reward.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
 
-The strongest checkers engine in 4 KB of Python — [tiny-checkers-01-run-20261201](https://make.fun/c/tiny-checkers-01-run-20261201) on make.fun ($250).
+The strongest checkers engine in 4 KB of Python — an entry for [Tiny Checkers 01](https://make.fun/c/tiny-checkers-01-run-20261201) on make.fun.
 
-`main.py` (3,418 bytes) is a bitboard negamax engine: alpha-beta + transposition
-table + quiescence, PVS, PST evaluation with draw-awareness and king value
-scaling in thin endgames. Fixed 12,000-node budget per move (cumulative over
-iterative deepening), stdlib only, fully deterministic.
+Bitboard negamax with PVS, transposition table, quiescence through captures, killer/history move ordering, king value scaling in thin endgames, and draw urgency. Deterministic: fixed 20,000-node budget per move, never the clock. Stdlib only, one file.
 
-Practice trials (local env server + scorer): trial 0 Elo 1143, trial 1 Elo 1186
-(source); compressed `main.py` trial 0 Elo 1114. Think time ~150 s of 360 s.
+Local practice Elo ~1273 (trials 0–1, compressed main.py), no time losses.
+
+Run: `MAKEFUN_ENV_URL=http://127.0.0.1:PORT python3 main.py`

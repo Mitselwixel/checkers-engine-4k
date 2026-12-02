@@ -1,8 +1,7 @@
-# Build log
+# Build log — Tiny Checkers 4K v2
 
-Rebuilt from scratch 1 Dec 2026 (post-opening) from BUILD_SPEC.md: bitboards,
-negamax alpha-beta + TT + quiescence, PVS, PST eval, draw-awareness, king
-value scales in thin endgames. Fixed 12,000-node cumulative budget per move.
+Bitboard negamax + PVS, transposition table, quiescence, killer/history ordering, king value scaling, draw urgency. Cumulative 20,000 nodes/move, deterministic, stdlib only.
 
-Practice: trial 0 Elo 1143, trial 1 Elo 1186 (source); compressed main.py
-trial 0 Elo 1114, think ~150 s of 360 s. main.py 3,418 bytes via kit compress.
+Local practice (fresh kit, env server): compressed main.py trial 0 Elo 1296 (4-15-5, think 281s), trial 1 Elo 1273 (4-15-5, think 283s); readable source 1218/1306. No time losses; max 0.68s/move.
+
+main.py is 3,522 B, kit lzma compression of dev-v2.py (kept uncommitted).
