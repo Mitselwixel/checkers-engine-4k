@@ -1,7 +1,7 @@
-# Build log — Tiny Checkers 4K v2
+# Build log — Tiny Checkers 4K v3
 
-Bitboard negamax + PVS, transposition table, quiescence, killer/history ordering, king value scaling, draw urgency. Cumulative 20,000 nodes/move, deterministic, stdlib only.
+v2 eval (PST + king 130+(24-n)*2) with a faster search structure: tuple-sort ordering, no full move-gen at depth 0, combined PST/material tables. No futility pruning. Deterministic, 20,000 nodes/move, stdlib only.
 
-Local practice (fresh kit, env server): compressed main.py trial 0 Elo 1296 (4-15-5, think 281s), trial 1 Elo 1273 (4-15-5, think 283s); readable source 1218/1306. No time losses; max 0.68s/move.
+Local practice (fixed-seed paired kit, compressed main.py): trial 0 Elo 1287 (3-19-2, think 242s), trial 1 Elo 1340 (6-13-5, think 218s); avg 1313.5 vs v2 paired avg 1277.5. Failed variants (sharp PST, king x3, futility): Elo ~1202-1220, not used.
 
-main.py is 3,522 B, kit lzma compression of dev-v2.py (kept uncommitted).
+main.py is 3,789 B, kit lzma compression of dev-v3c.py (kept uncommitted).
