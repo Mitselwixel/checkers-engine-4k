@@ -1,23 +1,25 @@
-# Tiny Checkers 4K v4
+# Tiny Checkers 4K v5
 
 [![Competition](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/c/tiny-checkers-01-run-20261201) [![Rank](https://make.fun/badge/tiny-checkers-01-run-20261201/Mitselwixel/checkers-engine-4k/rank.svg)](https://make.fun/c/tiny-checkers-01-run-20261201) [![Reward](https://make.fun/badge/tiny-checkers-01-run-20261201/Mitselwixel/checkers-engine-4k/reward.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
 
 The strongest checkers engine in 4 KB of Python — an entry for [Tiny Checkers 01](https://make.fun/c/tiny-checkers-01-run-20261201) on make.fun.
 
-Bitboard negamax with PVS, transposition table, quiescence through captures, two-slot killer + history move ordering, V3 advancement eval, king value scaling in thin endgames, draw urgency, and a 10-line opening book (46 prefix positions) built at import. Deterministic: fixed 30,000-node budget per move (40,000 with 10 or fewer pieces), never the clock. Stdlib only, one file.
+Bitboard negamax with PVS, transposition table, quiescence through captures, two-slot killer + history move ordering, V3 advancement eval, king value scaling in thin endgames, draw urgency. Deterministic: fixed 20,000-node budget per move (30,000 with 10 or fewer pieces), never the clock. Stdlib only, one file.
 
-Local practice Elo ~1402 (paired trials vs v3c, 20 pairs @ 5000 nodes: +88.7 ± 111.2, W=12 D=26 L=2, no crash / illegal move / timeout; max move 6.71 s wall under heavy VM load). No live score yet — NOT submitted.
+Local practice Elo ~1384 (paired trials vs v3c, 80 games @ 5000 nodes across 3 seeds: +70.4 ± 77.7, W=23 D=50 L=7, no crash / illegal move / timeout). No live score yet — NOT submitted.
 
 Run: `MAKEFUN_ENV_URL=http://127.0.0.1:PORT python3 main.py`
 
-Size: `main.py` is 4,063 bytes (limit 4,096).
+Size: `main.py` is 4,077 bytes (limit 4,096).
 
 ## Compared candidates (same harness, 20 pairs @ 5000 nodes vs v3c, local 1313.5)
 
 | Candidate | Content | W-D-L | Elo diff vs v3c | Implied |
 |---|---|---|---|---|
-| w2-1 (v4 before) | Hybrid A, no book | 11-27-2 | +79.5 ± 110.5 | 1393 |
-| w3-1 | Hybrid B (book 8) | — | −26.1 | 1287 |
-| **w3-2 (this)** | **Hybrid A + book 10** | **12-26-2** | **+88.7 ± 111.2** | **1402** |
+| **w2-1 (this, 80 games)** | **Hybrid A, BASE 20000** | **23-50-7** | **+70.4 ± 77.7** | **1384** |
+| w3-2 (v4 before) | Hybrid A + book 10 | 12-26-2 | +88.7 ± 111.2 | 1402 |
+| w4-6 | Null-move pruning | 14-22-4 | +88.7 ± 111.2 | 1402 |
+| w4-7 | Futility pruning | 13-21-6 | +61.4 ± 109.4 | 1375 |
+| w4-4 | LMR | 10-25-5 | +43.7 ± 108.5 | 1357 |
 
-w3-2 is the highest point estimate, but only +9.2 over w2-1 — inside noise, and the seeds differ (6000 vs 5000), so the book's own Elo effect is unproven. What is proven: the book is legal 100% (60/60 replay, dict 46 entries, gencheck 200/200), active in ~11.5% of sampled openings from the start position, and outside the book the engine behaves identically to w2-1 (differential tests 0 mismatch).
+Why v5 is w2-1, not w3-2: wave-4 confirmation (w4-1) showed w3-2's 1402 collapsing to +21.7 ± 76.3 on 80 fresh games (s7002 +43.7, s8002 0.0), while w2-1 is stable across 3 seeds (+79.5/+61.4/+79.5). Wave-4 book measurement (w4-2) proved the book adds 0 Elo (twin ablation: identical results, +0.0 ± 0.0). BASE lowered 30000 → 20000 (w4-3): the 30000 budget buys tail risk (max move 18.1 s under load) with no proven Elo benefit; 20000 is safer and the @5000 measurements are unaffected (harness overrides BASE).
